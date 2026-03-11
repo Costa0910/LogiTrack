@@ -6,6 +6,10 @@
 # dotenv files
 .env
 
+# Local-only test helpers and runtime data
+/scripts/activity5_smoke.sh
+/LogiTrack/logitrack.db
+
 # User-specific files
 *.rsuser
 *.suo

@@ -1,6 +1,131 @@
 @LogiTrack_HostAddress = http://localhost:5150
+@managerToken = <paste-jwt-token-here>
+@userToken = <paste-jwt-token-here>
 
-GET {{LogiTrack_HostAddress}}/weatherforecast/
-Accept: application/json
+POST {{LogiTrack_HostAddress}}/api/auth/register
+Content-Type: application/json
+
+{
+  "email": "user-final@logitrack.local",
+  "password": "User12345",
+  "role": "User"
+}
 
 ###
+
+POST {{LogiTrack_HostAddress}}/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "manager@logitrack.local",
+  "password": "Manager123"
+}
+
+###
+
+POST {{LogiTrack_HostAddress}}/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "user-final@logitrack.local",
+  "password": "User12345"
+}
+
+###
+
+GET {{LogiTrack_HostAddress}}/api/inventory
+Accept: application/json
+Authorization: Bearer {{managerToken}}
+
+###
+
+POST {{LogiTrack_HostAddress}}/api/inventory
+Content-Type: application/json
+Authorization: Bearer {{managerToken}}
+
+{
+  "name": "Forklift Battery",
+  "quantity": 6,
+  "location": "Warehouse C"
+}
+
+###
+
+POST {{LogiTrack_HostAddress}}/api/inventory
+Content-Type: application/json
+Authorization: Bearer {{userToken}}
+
+{
+  "name": "UserForbiddenItem",
+  "quantity": 2,
+  "location": "Warehouse F"
+}
+
+###
+
+POST {{LogiTrack_HostAddress}}/api/inventory
+Content-Type: application/json
+Authorization: Bearer {{managerToken}}
+
+{
+  "name": "",
+  "quantity": -1,
+  "location": ""
+}
+
+###
+
+GET {{LogiTrack_HostAddress}}/api/orders
+Accept: application/json
+Authorization: Bearer {{managerToken}}
+
+###
+
+POST {{LogiTrack_HostAddress}}/api/orders
+Content-Type: application/json
+Authorization: Bearer {{managerToken}}
+
+{
+  "customerName": "Samir",
+  "datePlaced": "2025-04-05T00:00:00Z",
+  "itemIds": [1],
+  "sessionId": "checkout-session-123"
+}
+
+###
+
+POST {{LogiTrack_HostAddress}}/api/orders
+Content-Type: application/json
+Authorization: Bearer {{managerToken}}
+
+{
+  "customerName": "",
+  "datePlaced": "2025-04-05T00:00:00Z",
+  "itemIds": []
+}
+
+###
+
+GET {{LogiTrack_HostAddress}}/api/inventory
+Accept: application/json
+Authorization: Bearer {{managerToken}}
+
+###
+
+GET {{LogiTrack_HostAddress}}/api/inventory
+Accept: application/json
+Authorization: Bearer {{managerToken}}
+
+###
+
+GET {{LogiTrack_HostAddress}}/api/orders/1
+Accept: application/json
+Authorization: Bearer {{managerToken}}
+
+###
+
+DELETE {{LogiTrack_HostAddress}}/api/orders/1
+Authorization: Bearer {{managerToken}}
+
+###
+
