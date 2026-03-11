@@ -1,0 +1,7 @@
+﻿services:
+  logitrack:
+    image: logitrack
+    build:
+      context: .
+      dockerfile: LogiTrack/Dockerfile
+
